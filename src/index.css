@@ -1,0 +1,227 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Energetic Yellow/Charcoal Gym Theme */
+    --background: 45 10% 97%;
+    --foreground: 45 10% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 45 10% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 45 10% 10%;
+
+    --primary: 48 96% 53%; /* Energetic Yellow */
+    --primary-foreground: 45 10% 10%;
+
+    --secondary: 45 8% 18%; /* Deep Charcoal */
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 45 5% 92%;
+    --muted-foreground: 45 5% 40%;
+
+    --accent: 38 92% 50%; /* Golden Orange accent */
+    --accent-foreground: 45 10% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 45 10% 88%;
+    --input: 45 10% 88%;
+    --ring: 48 96% 53%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 45 8% 12%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 48 96% 53%;
+    --sidebar-primary-foreground: 45 10% 10%;
+    --sidebar-accent: 45 8% 18%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 45 8% 22%;
+    --sidebar-ring: 48 96% 53%;
+
+    /* Custom gym theme tokens */
+    --gradient-hero: linear-gradient(135deg, hsl(48 96% 53%), hsl(38 92% 50%));
+    --gradient-dark: linear-gradient(135deg, hsl(45 8% 12%), hsl(45 8% 18%));
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(45 5% 96%));
+    --shadow-primary: 0 10px 40px -10px hsl(48 96% 53% / 0.5);
+    --shadow-card: 0 4px 24px -4px hsl(45 10% 10% / 0.1);
+    --shadow-glow: 0 0 60px hsl(48 96% 53% / 0.3);
+  }
+
+  .dark {
+    --background: 45 8% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 45 8% 12%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 45 8% 12%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 48 96% 53%;
+    --primary-foreground: 45 10% 10%;
+
+    --secondary: 45 8% 18%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 45 8% 16%;
+    --muted-foreground: 45 5% 60%;
+
+    --accent: 38 92% 50%;
+    --accent-foreground: 45 10% 10%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 45 8% 20%;
+    --input: 45 8% 20%;
+    --ring: 48 96% 53%;
+
+    --sidebar-background: 45 8% 8%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 48 96% 53%;
+    --sidebar-primary-foreground: 45 10% 10%;
+    --sidebar-accent: 45 8% 14%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 45 8% 18%;
+    --sidebar-ring: 48 96% 53%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(48 96% 53%), hsl(38 92% 50%));
+    --gradient-dark: linear-gradient(135deg, hsl(45 8% 8%), hsl(45 8% 14%));
+    --gradient-card: linear-gradient(180deg, hsl(45 8% 12%), hsl(45 8% 15%));
+    --shadow-primary: 0 10px 40px -10px hsl(48 96% 53% / 0.6);
+    --shadow-card: 0 4px 24px -4px hsl(0 0% 0% / 0.4);
+    --shadow-glow: 0 0 80px hsl(48 96% 53% / 0.4);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-dark {
+    background: var(--gradient-dark);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .shadow-primary {
+    box-shadow: var(--shadow-primary);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .gym-bg {
+    background-image: 
+      linear-gradient(to bottom, hsl(45 8% 8% / 0.85), hsl(45 8% 12% / 0.95)),
+      url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+
+  .gym-bg-light {
+    background-image: 
+      linear-gradient(to bottom, hsl(45 10% 97% / 0.92), hsl(45 10% 97% / 0.98)),
+      url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+  }
+
+  .hero-bg {
+    background-image: 
+      linear-gradient(135deg, hsl(45 8% 8% / 0.7), hsl(45 8% 12% / 0.85)),
+      url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(48 96% 53% / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(48 96% 53% / 0.7);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.6s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.4s ease-out;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
